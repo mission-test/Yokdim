@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>תחקיר עליית משימה - מבחן כשירות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .header {
+      background: rgba(15, 23, 42, 0.65);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .status-pill {
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .status-dot.ready { background: var(--success); }
+    .status-dot.error { background: var(--danger); }
+
+    .content {
+      padding: 24px 22px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .error-retry {
+      margin-top: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 15px 16px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      font-weight: 600;
+    }
+
+    .option-marker {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected .option-marker {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .option-btn.selected .option-marker::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-nav .btn {
+      flex: 1;
+    }
+
+    .result-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .score-circle.pass {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .score-circle.fail {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      text-align: right;
+    }
+
+    .result-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .result-item-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .result-item-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .review-toggle {
+      margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .review-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .review-list.open {
+      display: flex;
+    }
+
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--success);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .review-card.wrong {
+      border-right-color: var(--danger);
+    }
+
+    .review-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .review-a {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .review-a span.correct { color: #86efac; font-weight: 600; }
+    .review-a span.incorrect { color: #fca5a5; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-title">תחקיר עליית משימה</div>
+      <div class="status-pill" id="sheetStatusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">מתחבר למאגר...</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- מסך פתיחה והזנת שם -->
+      <div id="screenStart" class="screen active">
+        <h2>כניסה למבחן כשירות</h2>
+        <p class="subtitle">המבחן כולל 12 שאלות אקראיות מתוך מאגר הגזרה המתעדכן בזמן אמת.</p>
+
+        <div id="loadError" class="error-box">
+          <div id="loadErrorMsg"></div>
+          <button type="button" id="reloadSheetBtn" class="btn btn-secondary error-retry">נסה לטעון שוב</button>
+        </div>
+
+        <div class="input-group">
+          <label for="userNameInput">שם מלא של הנבחן</label>
+          <input type="text" id="userNameInput" placeholder="הזן את שמך המלא..." autocomplete="off" />
+        </div>
+
+        <button type="button" id="startBtn" class="btn btn-primary" disabled>התחל מבחן (12 שאלות)</button>
+      </div>
+
+      <!-- מסך שאלון -->
+      <div id="screenQuiz" class="screen">
+        <div class="quiz-meta">
+          <span id="quizCounter">שאלה 1 מתוך 12</span>
+          <span id="quizUserBadge"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="quiz-nav">
+          <button type="button" id="prevBtn" class="btn btn-secondary">הקודם</button>
+          <button type="button" id="nextBtn" class="btn btn-primary" disabled>הבא</button>
+        </div>
+      </div>
+
+      <!-- מסך סיום ותוצאות -->
+      <div id="screenResult" class="screen">
+        <div class="result-card">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-value" id="scorePercent">0</div>
+            <div class="score-label">ציון סופי</div>
+          </div>
+          <h2 id="resultHeadline">סיכום מבחן</h2>
+          <p class="subtitle" id="resultSubtext" style="margin-bottom: 0;"></p>
+
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="result-item-label">שם הנבחן</div>
+              <div class="result-item-val" id="resUserName">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">תשובות נכונות</div>
+              <div class="result-item-val" id="resCorrectCount">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">תאריך ושעה</div>
+              <div class="result-item-val" id="resDateTime">—</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="toggleReviewBtn" class="btn btn-secondary review-toggle">הצג פירוט תשובות</button>
+        <div id="reviewList" class="review-list"></div>
+
+        <button type="button" id="retryBtn" class="btn btn-primary">מבחן חדש (12 שאלות אקראיות)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SPREADSHEET_ID = '1zytwKCfGK15mPklP6RkdFFwDSfAw3H32HBGb6kpfSFw';
+    const SHEET_NAME = 'מאגר שאלות';
+    const QUIZ_LENGTH = 12;
+
+    let allQuestions = [];
+    let activeQuiz = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let currentUserName = '';
+
+    const screenStart = document.getElementById('screenStart');
+    const screenQuiz = document.getElementById('screenQuiz');
+    const screenResult = document.getElementById('screenResult');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const loadError = document.getElementById('loadError');
+    const loadErrorMsg = document.getElementById('loadErrorMsg');
+    const reloadSheetBtn = document.getElementById('reloadSheetBtn');
+    const userNameInput = document.getElementById('userNameInput');
+    const startBtn = document.getElementById('startBtn');
+    const quizCounter = document.getElementById('quizCounter');
+    const quizUserBadge = document.getElementById('quizUserBadge');
+    const progressFill = document.getElementById('progressFill');
+    const questionText = document.getElementById('questionText');
+    const optionsList = document.getElementById('optionsList');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const scoreCircle = document.getElementById('scoreCircle');
+    const scorePercent = document.getElementById('scorePercent');
+    const resultHeadline = document.getElementById('resultHeadline');
+    const resultSubtext = document.getElementById('resultSubtext');
+    const resUserName = document.getElementById('resUserName');
+    const resCorrectCount = document.getElementById('resCorrectCount');
+    const resDateTime = document.getElementById('resDateTime');
+    const toggleReviewBtn = document.getElementById('toggleReviewBtn');
+    const reviewList = document.getElementById('reviewList');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function showScreen(screen) {
+      [screenStart, screenQuiz, screenResult].forEach(s => s.classList.remove('active'));
+      screen.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function parseSheetJson(json) {
+      if (!json || json.status === 'error' || !json.table || !json.table.rows) {
+        return null;
+      }
+      const parsed = [];
+      for (const row of json.table.rows) {
+        if (!row.c) continue;
+        const qText = (row.c[1] && row.c[1].v != null) ? String(row.c[1].v).trim() : '';
+        const correct = (row.c[2] && row.c[2].v != null) ? String(row.c[2].v).trim() : '';
+        const wrong1 = (row.c[3] && row.c[3].v != null) ? String(row.c[3].v).trim() : '';
+        const wrong2 = (row.c[4] && row.c[4].v != null) ? String(row.c[4].v).trim() : '';
+
+        if (!qText || !correct || qText === 'שאלה') continue;
+
+        const options = [correct];
+        if (wrong1) options.push(wrong1);
+        if (wrong2) options.push(wrong2);
+
+        parsed.push({
+          question: qText,
+          correctAnswer: correct,
+          options: options
+        });
+      }
+      return parsed;
+    }
+
+    function applyLoadedQuestions(parsed) {
+      if (!parsed || parsed.length === 0) {
+        showLoadError('לא נמצאו שאלות תקינות בגיליון.');
+        return;
+      }
+      allQuestions = parsed;
+      statusDot.className = 'status-dot ready';
+      statusText.textContent = 'מאגר מחובר';
+      loadError.style.display = 'none';
+      updateStartButtonState();
+    }
+
+    async function loadQuestionsFromSheet() {
+      statusDot.className = 'status-dot';
+      statusText.textContent = 'מתחבר למאגר...';
+      loadError.style.display = 'none';
+
+      const baseUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&t=${Date.now()}`;
+
+      try {
+        const res = await fetch(`${baseUrl}&tqx=out:json`, { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?\s*$/);
+          if (match && match[1]) {
+            const json = JSON.parse(match[1]);
+            const parsed = parseSheetJson(json);
+            if (parsed && parsed.length > 0) {
+              applyLoadedQuestions(parsed);
+              return;
+            }
+          }
+        }
+      } catch (_) {}
+
+      const oldScript = document.getElementById('gvizScript');
+      if (oldScript) oldScript.remove();
+
+      const timeoutId = setTimeout(() => {
+        showLoadError('לא ניתן להתחבר לגיליון. ודא שהגיליון מוגדר כ"כל מי שיש לו את הקישור יכול לצפות" ושיש חיבור אינטרנט.');
+      }, 9000);
+
+      window.handleSheetResponse = function (json) {
+        clearTimeout(timeoutId);
+        const parsed = parseSheetJson(json);
+        if (!parsed) {
+          showLoadError('שגיאה בקריאת הנתונים מהגיליון. ודא שהגיליון משותף לצפייה.');
+          return;
+        }
+        applyLoadedQuestions(parsed);
+      };
+
+      const script = document.createElement('script');
+      script.id = 'gvizScript';
+      script.src = `${baseUrl}&tqx=responseHandler:handleSheetResponse`;
+      script.onerror = () => {
+        clearTimeout(timeoutId);
+        showLoadError('שגיאת רשת בטעינת הגיליון. בדוק חיבור אינטרנט והרשאות שיתוף.');
+      };
+      document.body.appendChild(script);
+    }
+
+    function showLoadError(msg) {
+      statusDot.className = 'status-dot error';
+      statusText.textContent = 'שגיאת חיבור למאגר';
+      loadErrorMsg.textContent = msg;
+      loadError.style.display = 'block';
+      startBtn.disabled = true;
+    }
+
+    function updateStartButtonState() {
+      const hasName = userNameInput.value.trim().length > 0;
+      startBtn.disabled = !(hasName && allQuestions.length > 0);
+    }
+
+    userNameInput.addEventListener('input', updateStartButtonState);
+    userNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !startBtn.disabled) startQuiz();
+    });
+    startBtn.addEventListener('click', startQuiz);
+    reloadSheetBtn.addEventListener('click', loadQuestionsFromSheet);
+
+    function startQuiz() {
+      currentUserName = userNameInput.value.trim();
+      if (!currentUserName || allQuestions.length === 0) return;
+
+      try { sessionStorage.setItem('quizUserName', currentUserName); } catch (_) {}
+
+      const count = Math.min(QUIZ_LENGTH, allQuestions.length);
+      activeQuiz = shuffleArray(allQuestions).slice(0, count).map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      userAnswers = new Array(activeQuiz.length).fill(null);
+      currentIndex = 0;
+
+      quizUserBadge.textContent = `נבחן: ${currentUserName}`;
+      showScreen(screenQuiz);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = activeQuiz.length;
+      const item = activeQuiz[currentIndex];
+
+      quizCounter.textContent = `שאלה ${currentIndex + 1} מתוך ${total}`;
+      progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+      questionText.textContent = item.question;
+
+      optionsList.innerHTML = '';
+      item.shuffledOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (userAnswers[currentIndex] === opt ? ' selected' : '');
+        btn.innerHTML = `<span class="option-marker"></span><span>${escapeHtml(opt)}</span>`;
+        btn.addEventListener('click', () => {
+          userAnswers[currentIndex] = opt;
+          renderQuestion();
+        });
+        optionsList.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      const isLast = currentIndex === total - 1;
+      nextBtn.textContent = isLast ? 'סיום' : 'הבא';
+      nextBtn.disabled = userAnswers[currentIndex] === null;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < activeQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    async function fetchAccurateIsraelDateTime() {
+      const formatParts = (d) => {
+        return new Intl.DateTimeFormat('he-IL', {
+          timeZone: 'Asia/Jerusalem',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(d);
+      };
+
+      try {
+        const res = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=Asia/Jerusalem', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const day = String(data.day).padStart(2, '0');
+          const month = String(data.month).padStart(2, '0');
+          const year = data.year;
+          const time = `${String(data.hour).padStart(2, '0')}:${String(data.minute).padStart(2, '0')}:${String(data.seconds).padStart(2, '0')}`;
+          return `${day}.${month}.${year} | ${time}`;
+        }
+      } catch (_) {}
+
+      try {
+        const res2 = await fetch('https://worldtimeapi.org/api/timezone/Asia/Jerusalem', { cache: 'no-store' });
+        if (res2.ok) {
+          const data2 = await res2.json();
+          return formatParts(new Date(data2.datetime)).replace(', ', ' | ');
+        }
+      } catch (_) {}
+
+      return formatParts(new Date()).replace(', ', ' | ');
+    }
+
+    async function finishQuiz() {
+      nextBtn.disabled = true;
+      nextBtn.textContent = 'טוען...';
+
+      const dateTimeStr = await fetchAccurateIsraelDateTime();
+
+      let correctCount = 0;
+      activeQuiz.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctAnswer) correctCount++;
+      });
+
+      const total = activeQuiz.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      scorePercent.textContent = score;
+      scoreCircle.className = 'score-circle ' + (score >= 80 ? 'pass' : 'fail');
+      resultHeadline.textContent = score >= 80 ? 'עבר בהצלחה!' : 'נדרש שיפור';
+      resultSubtext.textContent = `הושלם שאלון תחקיר עליית משימה (${total} שאלות)`;
+
+      resUserName.textContent = currentUserName;
+      resCorrectCount.textContent = `${correctCount} מתוך ${total}`;
+      resDateTime.textContent = dateTimeStr;
+
+      buildReviewList();
+      reviewList.classList.remove('open');
+      toggleReviewBtn.textContent = 'הצג פירוט תשובות';
+
+      showScreen(screenResult);
+    }
+
+    function buildReviewList() {
+      reviewList.innerHTML = '';
+      activeQuiz.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.correctAnswer;
+        const card = document.createElement('div');
+        card.className = 'review-card' + (isCorrect ? '' : ' wrong');
+        card.innerHTML = `
+          <div class="review-q">${idx + 1}. ${escapeHtml(q.question)}</div>
+          <div class="review-a">
+            תשובתך: <span class="${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(userAns)}</span>
+            ${isCorrect ? '' : `<br>תשובה נכונה: <span class="correct">${escapeHtml(q.correctAnswer)}</span>`}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    toggleReviewBtn.addEventListener('click', () => {
+      const isOpen = reviewList.classList.toggle('open');
+      toggleReviewBtn.textContent = isOpen ? 'הסתר פירוט תשובות' : 'הצג פירוט תשובות';
+    });
+
+    retryBtn.addEventListener('click', () => {
+      loadQuestionsFromSheet();
+      showScreen(screenStart);
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    try {
+      const savedName = sessionStorage.getItem('quizUserName');
+      if (savedName) userNameInput.value = savedName;
+    } catch (_) {}
+
+    loadQuestionsFromSheet();
+  </script>
+</body>
+</html>
