@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>תחקיר עליית משימה - מבחן כשירות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --surface: #ffffff;
+      --surface-light: #ffedd5;
+      --border: #fb923c;
+      --border-soft: #fed7aa;
+      --text: #1c1917;
+      --muted: #78716c;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, #ffffff 0%, #fff7ed 45%, #fdba74 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: url('https://lh3.googleusercontent.com/d/1n_K1rLCDbIv_WD2Usrw2NOGmS6tys3R1') center center / min(82vw, 560px) no-repeat;
+      opacity: 0.13;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 68%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 68%);
+    }
+
+    body.lb-mode {
+      align-items: stretch;
+      padding: 12px;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid #f97316;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px -12px rgba(234, 88, 12, 0.25);
+      overflow: visible;
+      transition: max-width 0.25s ease;
+    }
+
+    body.lb-mode .container {
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 24px);
+      overflow: hidden;
+    }
+
+    body.lb-mode .content {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
+      padding: 11px 18px;
+      border-bottom: 1.5px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ea580c;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.22);
+      flex-shrink: 0;
+    }
+
+    .header-team-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--team-bg, #ffedd5);
+      border: 2px solid var(--team-color, #ea580c);
+      color: var(--team-color, #9a3412);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.14);
+      flex-shrink: 0;
+    }
+
+    .header-team-logo svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .header-title { font-size: 1.08rem; font-weight: 800; color: #9a3412; }
+
+    .start-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 247, 237, 0.85);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .start-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ea580c;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.2);
+      flex-shrink: 0;
+    }
+
+    .start-hero-text h2 { margin-bottom: 3px; }
+    .start-hero-text .subtitle { margin-bottom: 0; }
+
+    @media (max-width: 480px) {
+      .start-logo { width: 50px; height: 50px; }
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
+    .status-dot.ready { background: var(--success); }
+    .status-dot.error { background: var(--danger); }
+
+    .content { padding: 18px; }
+    @media (max-width: 560px) { .content { padding: 14px; } }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.22s ease-out; }
+    body.lb-mode #screenLeaderboard.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { font-size: 1.28rem; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+    .subtitle { color: var(--muted); margin-bottom: 14px; font-size: 0.9rem; }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .input-row { grid-template-columns: 1fr; }
+    }
+
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--text); }
+
+    .required-mark { color: var(--danger); margin-right: 2px; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      background: rgba(255, 247, 237, 0.75);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-hover);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+    }
+
+    /* Custom dropdown selector with SVG icons */
+    .team-field { margin-bottom: 16px; }
+
+    .custom-select {
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      min-height: 48px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 247, 237, 0.75);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: right;
+      transition: border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
+    }
+
+    .custom-select-trigger:hover {
+      background: #ffffff;
+      border-color: var(--accent-hover);
+    }
+
+    .custom-select.open .custom-select-trigger {
+      background: #ffffff;
+      border-color: var(--accent-hover);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
+    }
+
+    .custom-select-value {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .custom-select-placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .custom-select-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-hover);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .custom-select.open .custom-select-chevron {
+      transform: rotate(180deg);
+    }
+
+    .custom-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      z-index: 50;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 16px 34px -8px rgba(28, 25, 23, 0.24);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      max-height: 240px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.985);
+      transform-origin: top center;
+      transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.18s;
+    }
+
+    @media (max-width: 440px) {
+      .custom-select-menu {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .custom-select.open-up .custom-select-menu {
+      top: auto;
+      bottom: calc(100% + 6px);
+      transform: translateY(6px) scale(0.985);
+      transform-origin: bottom center;
+    }
+
+    .custom-select.open .custom-select-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .custom-select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: right;
+      transition: background-color 0.14s ease;
+    }
+
+    .custom-select-option:hover {
+      background: #fff7ed;
+    }
+
+    .custom-select-option.selected {
+      background: #ffedd5;
+      color: #9a3412;
+      font-weight: 800;
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .opt-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .opt-title {
+      line-height: 1.2;
+      color: inherit;
+    }
+
+    .opt-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .opt-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .team-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--team-bg, #fff7ed);
+      border: 1px solid var(--team-border, #fed7aa);
+      color: var(--team-color, #9a3412);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .team-icon-box svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .team-icon-box.lg {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .team-icon-box.lg svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Compact neutral team tag */
+    .team-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--team-border, #fed7aa);
+      background: var(--team-bg, #fff7ed);
+      color: var(--team-color, #9a3412);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .team-tag svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .team-tag.unassigned {
+      background: #f5f5f4;
+      border-color: #e7e5e4;
+      color: #78716c;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      width: 100%;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-light); }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-gold {
+      width: 100%;
+      background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+      color: #1c1917;
+      border: 1.5px solid #ca8a04;
+      box-shadow: 0 6px 20px -4px rgba(234, 179, 8, 0.38);
+      font-weight: 800;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -4px rgba(234, 179, 8, 0.5);
+    }
+
+    .stack-btns { display: flex; flex-direction: column; gap: 9px; }
+
+    .result-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .error-box {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #b91c1c;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .error-retry { margin-top: 10px; padding: 8px 14px; font-size: 0.85rem; width: auto; }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-user-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; line-height: 1.4; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 13px 15px;
+      background: rgba(255, 247, 237, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option-btn:hover { border-color: var(--accent-hover); background: #ffedd5; }
+    .option-btn.selected { border-color: var(--accent-hover); background: #ffedd5; font-weight: 600; }
+
+    .option-marker {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #f97316;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-btn.selected .option-marker { border-color: var(--accent-hover); background: var(--accent-hover); }
+    .option-btn.selected .option-marker::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .quiz-nav { display: flex; justify-content: space-between; gap: 12px; }
+    .quiz-nav .btn { flex: 1; }
+
+    .result-card {
+      background: rgba(255, 247, 237, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .score-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid var(--accent);
+      background: #ffffff;
+    }
+    .score-circle.pass { border-color: var(--success); background: #f0fdf4; }
+    .score-circle.fail { border-color: var(--danger); background: #fef2f2; }
+
+    .score-value { font-size: 1.75rem; font-weight: 800; line-height: 1; }
+    .score-label { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .result-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .result-item-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
+    .result-item-val { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+
+    .review-list { display: none; flex-direction: column; gap: 8px; margin: 4px 0; }
+    .review-list.open { display: flex; }
+
+    .review-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border-soft);
+      border-right: 4px solid var(--success);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .review-card.wrong { border-right-color: var(--danger); }
+    .review-q { font-weight: 700; margin-bottom: 4px; }
+    .review-a { color: var(--muted); font-size: 0.85rem; }
+    .review-a span.correct { color: #15803d; font-weight: 600; }
+    .review-a span.incorrect { color: #b91c1c; font-weight: 600; }
+
+    /* ================= REDESIGNED LEADERBOARD ================= */
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .lb-segmented {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f5f5f4;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+      min-width: 220px;
+    }
+
+    @media (max-width: 520px) {
+      .lb-segmented { width: 100%; }
+      .lb-filter-select { width: 100% !important; }
+    }
+
+    .lb-seg-btn {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+    }
+
+    .lb-seg-btn.active {
+      background: #ffffff;
+      color: #9a3412;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
+    }
+
+    .lb-filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 10px center;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 7px 12px 7px 32px;
+      cursor: pointer;
+      outline: none;
+      min-width: 190px;
+    }
+
+    .lb-filter-select:focus {
+      border-color: var(--accent-hover);
+    }
+
+    .lb-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 2px;
+    }
+
+    .lb-footer {
+      flex-shrink: 0;
+      padding-top: 10px;
+      margin-top: 8px;
+      border-top: 1px solid #e7e5e4;
+    }
+
+    /* Clean symmetrical podium */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      gap: 10px;
+      align-items: end;
+      padding-top: 4px;
+    }
+
+    @media (max-width: 580px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .podium-card {
+      background: #ffffff;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px -6px rgba(28, 25, 23, 0.1);
+    }
+
+    .podium-card.p-1 {
+      border: 2px solid #eab308;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 70%);
+      padding: 18px 14px;
+      order: 2;
+      box-shadow: 0 10px 24px -10px rgba(202, 138, 4, 0.35);
+    }
+
+    .podium-card.p-2 {
+      border: 1.5px solid #cbd5e1;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 75%);
+      order: 1;
+    }
+
+    .podium-card.p-3 {
+      border: 1.5px solid #fdba74;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 75%);
+      order: 3;
+    }
+
+    @media (max-width: 580px) {
+      .podium-card.p-1 { order: 1; }
+      .podium-card.p-2 { order: 2; }
+      .podium-card.p-3 { order: 3; }
+    }
+
+    .podium-medal { font-size: 1.65rem; line-height: 1; }
+
+    .title-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .title-badge-1 { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
+    .title-badge-2 { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+
+    .podium-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .podium-avg {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #a16207;
+      line-height: 1.05;
+      margin-top: 2px;
+    }
+    .podium-card.p-2 .podium-avg { color: #475569; }
+    .podium-card.p-3 .podium-avg { color: #c2410c; }
+
+    .podium-avg-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    .podium-meta {
+      width: 100%;
+      margin-top: 6px;
+      padding-top: 7px;
+      border-top: 1px solid #f5f5f4;
+      display: flex;
+      justify-content: space-around;
+      gap: 4px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .podium-meta strong { color: var(--text); font-weight: 700; }
+
+    /* Clean structured table/list for ranks 4+ */
+    .lb-table-wrap {
+      background: #ffffff;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .lb-list-row {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1.4fr) auto 140px 72px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #f5f5f4;
+    }
+
+    .lb-list-row:last-child { border-bottom: none; }
+
+    .lb-list-row.head {
+      background: #fafaf9;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    .rank-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f5f5f4;
+      color: #57534e;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-player-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-mini-stats {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .lb-mini-stats strong { color: var(--text); font-weight: 700; }
+
+    .lb-score-badge {
+      justify-self: end;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      color: #c2410c;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .lb-list-row.head { display: none; }
+      .lb-list-row {
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        grid-template-areas:
+          "rank name score"
+          "rank meta meta";
+        gap: 4px 10px;
+        padding: 10px 12px;
+      }
+      .lb-list-row .col-rank { grid-area: rank; }
+      .lb-list-row .col-name { grid-area: name; }
+      .lb-list-row .col-score { grid-area: score; }
+      .lb-list-row .col-team-stats {
+        grid-area: meta;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .lb-list-row .col-team,
+      .lb-list-row .col-stats { display: none; }
+    }
+
+    @media (min-width: 641px) {
+      .lb-list-row .col-team-stats { display: none; }
+    }
+
+    /* Clean Teams Tab */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 540px) {
+      .kpi-strip { grid-template-columns: 1fr 1fr; }
+      .kpi-card.leader { grid-column: 1 / -1; }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1.5px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .kpi-card.leader {
+      background: linear-gradient(135deg, #fefce8 0%, #fff7ed 100%);
+      border-color: #eab308;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.2;
+    }
+
+    .teams-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-rank-card {
+      background: #ffffff;
+      border: 1.5px solid #e7e5e4;
+      border-right: 4px solid var(--team-color, #cbd5e1);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s ease;
+    }
+
+    .team-rank-card.is-leader {
+      background: linear-gradient(135deg, #fefce8 0%, #ffffff 65%);
+      border-color: #facc15;
+      border-right-color: #eab308;
+    }
+
+    .team-rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-rank-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .team-rank-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .team-rank-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .team-rank-score {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .team-rank-avg {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--team-color, #78716c);
+      line-height: 1.1;
+    }
+
+    .team-rank-avg-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .team-bar-track {
+      width: 100%;
+      height: 6px;
+      background: #f5f5f4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .team-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--team-color, #cbd5e1);
+      transition: width 0.35s ease;
+    }
+
+    .team-rank-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .team-rank-metrics strong { color: var(--text); font-weight: 700; }
+
+    .lb-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      background: #fafaf9;
+      border: 1.5px dashed #d6d3d1;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-brand">
+        <img
+          id="headerCompanyLogo"
+          class="header-logo"
+          src="https://lh3.googleusercontent.com/d/1n_K1rLCDbIv_WD2Usrw2NOGmS6tys3R1"
+          alt="לוגו הפלוגה"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <span id="headerTeamLogo" class="header-team-logo" aria-hidden="true"></span>
+        <div class="header-title" id="headerTitle">תחקיר עליית משימה</div>
+      </div>
+      <div class="status-pill" id="sheetStatusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">מתחבר למאגר...</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- מסך פתיחה -->
+      <div id="screenStart" class="screen active">
+        <div class="start-hero">
+          <img
+            class="start-logo"
+            src="https://lh3.googleusercontent.com/d/1n_K1rLCDbIv_WD2Usrw2NOGmS6tys3R1"
+            alt="לוגו הפלוגה"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'"
+          />
+          <div class="start-hero-text">
+            <h2>מבחן גזרה</h2>
+            <p class="subtitle">המבחן כולל 12 שאלות אקראיות מתוך מאגר הגזרה המתעדכן בזמן אמת.</p>
+          </div>
+        </div>
+
+        <div id="loadError" class="error-box">
+          <div id="loadErrorMsg"></div>
+          <button type="button" id="reloadSheetBtn" class="btn btn-secondary error-retry">נסה לטעון שוב</button>
+        </div>
+
+        <div class="input-row">
+          <div>
+            <label for="userNameInput">שם מלא <span class="required-mark">*</span></label>
+            <input type="text" id="userNameInput" placeholder="הזן שם מלא..." autocomplete="off" />
+          </div>
+          <div>
+            <label for="userIdInput">מספר אישי <span class="required-mark">*</span></label>
+            <input type="text" id="userIdInput" inputmode="numeric" placeholder="הזן מספר אישי..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="team-field">
+          <label id="teamSelectLabel">צוות <span class="required-mark">*</span></label>
+          <div class="custom-select" id="teamSelect">
+            <button
+              type="button"
+              class="custom-select-trigger"
+              id="teamSelectTrigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-labelledby="teamSelectLabel"
+            >
+              <span class="custom-select-value" id="teamSelectValue">
+                <span class="custom-select-placeholder">בחר צוות מהרשימה...</span>
+              </span>
+              <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="custom-select-menu" id="teamSelectMenu" role="listbox" aria-labelledby="teamSelectLabel"></div>
+          </div>
+          <input type="hidden" id="userTeamInput" value="" />
+        </div>
+
+        <div class="stack-btns">
+          <button type="button" id="startBtn" class="btn btn-primary" disabled>התחל מבחן (12 שאלות)</button>
+          <button type="button" id="openLbFromStartBtn" class="btn btn-gold">🏆 טבלת דירוג וצוותים</button>
+        </div>
+      </div>
+
+      <!-- מסך שאלון -->
+      <div id="screenQuiz" class="screen">
+        <div class="quiz-meta">
+          <span id="quizCounter">שאלה 1 מתוך 12</span>
+          <span class="quiz-user-info" id="quizUserBadge"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="quiz-nav">
+          <button type="button" id="prevBtn" class="btn btn-secondary">הקודם</button>
+          <button type="button" id="nextBtn" class="btn btn-primary" disabled>הבא</button>
+        </div>
+      </div>
+
+      <!-- מסך סיום ותוצאות -->
+      <div id="screenResult" class="screen">
+        <div class="result-card">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-value" id="scorePercent">0</div>
+            <div class="score-label">ציון במבחן</div>
+          </div>
+          <h2 id="resultHeadline">סיכום מבחן</h2>
+          <p class="subtitle" id="resultSubtext" style="margin-bottom: 0; font-size: 0.85rem;"></p>
+
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="result-item-label">שם הנבחן</div>
+              <div class="result-item-val" id="resUserName">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">צוות</div>
+              <div class="result-item-val" id="resUserTeam">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">תשובות נכונות</div>
+              <div class="result-item-val" id="resCorrectCount">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">ממוצע מצטבר</div>
+              <div class="result-item-val" id="resAvgScore">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">מיקום בדירוג</div>
+              <div class="result-item-val" id="resRank">—</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">תאריך ושעה</div>
+              <div class="result-item-val" id="resDateTime" style="font-size: 0.8rem;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-btns">
+          <div class="result-actions-row">
+            <button type="button" id="toggleReviewBtn" class="btn btn-secondary">פירוט תשובות</button>
+            <button type="button" id="openLbFromResultBtn" class="btn btn-gold">🏆 טבלת דירוג</button>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+          <button type="button" id="retryBtn" class="btn btn-primary">מבחן חדש (12 שאלות אקראיות)</button>
+        </div>
+      </div>
+
+      <!-- מסך טבלת דירוג ואלופים -->
+      <div id="screenLeaderboard" class="screen">
+        <div class="lb-header">
+          <div>
+            <h2 style="margin-bottom: 1px;">🏆 דירוג אלופים</h2>
+            <p class="subtitle" style="margin-bottom: 0; font-size: 0.84rem;">מדורג לפי ממוצע ציונים מצטבר</p>
+          </div>
+          <button type="button" id="refreshLbBtn" class="btn btn-secondary" style="width: auto; padding: 8px 14px; font-size: 0.86rem;">רענן</button>
+        </div>
+
+        <div class="lb-controls">
+          <div class="lb-segmented" role="tablist">
+            <button type="button" id="tabIndividualsBtn" class="lb-seg-btn active" role="tab" aria-selected="true">דירוג אישי</button>
+            <button type="button" id="tabTeamsBtn" class="lb-seg-btn" role="tab" aria-selected="false">דירוג צוותים</button>
+          </div>
+          <select id="teamFilterSelect" class="lb-filter-select" aria-label="סינון לפי צוות">
+            <option value="ALL">כל הצוותים</option>
+          </select>
+        </div>
+
+        <div class="lb-body" id="lbContent">
+          <div class="lb-empty">טוען נתונים...</div>
+        </div>
+
+        <div class="lb-footer">
+          <button type="button" id="backFromLbBtn" class="btn btn-primary">חזרה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS_SPREADSHEET_ID = '1w0HUwpa76j-fH8HqLyGo7a27Tq896-k1TDHr9KNq5Ws';
+    const QUESTIONS_SHEET_NAME = 'מאגר שאלות';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygNbm0dOSM4vL_sb_06jm0i4VzefU9SYsVdhYb2tIU2mE8TrJSruaKCjwuBC3Wc9k3/exec';
+    const QUIZ_LENGTH = 12;
+
+    const TEAMS = [
+      {
+        num: '4',
+        value: 'צוות 4 - מפל"ג',
+        shortName: 'מפל"ג',
+        role: 'פיקוד ומטה',
+        color: '#9a3412',
+        bg: '#ffedd5',
+        border: '#fdba74',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.4 2.6-2.3-1.2-2.3 1.2.4-2.6-1.9-1.8 2.6-.4L12 8z"/></svg>'
+      },
+      {
+        num: '5',
+        value: 'צוות 5 - רחפנים',
+        shortName: 'רחפנים',
+        role: 'תצפית ואוויר',
+        color: '#0369a1',
+        bg: '#e0f2fe',
+        border: '#7dd3fc',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></svg>'
+      },
+      {
+        num: '6',
+        value: 'צוות 6 - ניוד',
+        shortName: 'ניוד',
+        role: 'תנועה וחילוץ',
+        color: '#15803d',
+        bg: '#dcfce7',
+        border: '#86efac',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h2l1.5-5h9L18 11h3v5h-2"/><path d="M9 16h6"/><circle cx="7" cy="16.5" r="2.2"/><circle cx="17" cy="16.5" r="2.2"/><path d="M12 9V6"/><path d="M10 6h4"/></svg>'
+      },
+      {
+        num: '7',
+        value: 'צוות 7 - מרגמות',
+        shortName: 'מרגמות',
+        role: 'אש תלולת מסלול',
+        color: '#b45309',
+        bg: '#fef3c7',
+        border: '#fcd34d',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c1.5-8 6-13 13-13"/><path d="M14 4l3 2-2 3"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M18.5 12.5v1.5M18.5 21v1M13.5 17.5H15M22 17.5h1"/></svg>'
+      },
+      {
+        num: '8',
+        value: 'צוות 8 - אוהד',
+        shortName: 'אוהד',
+        role: 'טיל גיל',
+        color: '#6d28d9',
+        bg: '#ede9fe',
+        border: '#c4b5fd',
+        // Guided anti-tank missile icon (גיל / Spike)
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5c-2.6.2-5.2 1.2-7.3 3.3L6.6 13.4l4 4 6.6-6.6c2.1-2.1 3.1-4.7 3.3-7.3z"/><path d="M8.5 11.5L4.5 10.5l-1.5 2 3.5 2.5"/><path d="M12.5 15.5l1 4-2 1.5-2.5-3.5"/><path d="M6.2 17.8L3.5 20.5"/><circle cx="14.6" cy="9.4" r="1.2" fill="currentColor" stroke="none"/></svg>'
+      },
+      {
+        num: '9',
+        value: 'צוות 9 - צלפים',
+        shortName: 'צלפים',
+        role: 'ירי מדויק',
+        color: '#b91c1c',
+        bg: '#fee2e2',
+        border: '#fca5a5',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'
+      }
+    ];
+
+    function findTeamMeta(teamValue) {
+      if (!teamValue) return null;
+      const raw = String(teamValue).trim();
+      if (!raw) return null;
+      return TEAMS.find(t =>
+        t.value === raw ||
+        t.num === raw ||
+        raw.includes(`צוות ${t.num}`) ||
+        raw.includes(t.shortName) ||
+        (t.num === '5' && raw.includes('רכפנ'))
+      ) || null;
+    }
+
+    function teamStyleVars(meta) {
+      if (!meta) return '';
+      return `--team-color:${meta.color};--team-bg:${meta.bg};--team-border:${meta.border};`;
+    }
+
+    function renderTeamTagHtml(teamValue, includeNumber = true) {
+      const meta = findTeamMeta(teamValue);
+      if (!meta) {
+        if (!teamValue) return '<span class="team-tag unassigned">ללא צוות</span>';
+        return `<span class="team-tag unassigned">${escapeHtml(teamValue)}</span>`;
+      }
+      const label = includeNumber ? `צוות ${meta.num} · ${meta.shortName}` : meta.shortName;
+      return `<span class="team-tag" style="${teamStyleVars(meta)}">${meta.svg}<span>${escapeHtml(label)}</span></span>`;
+    }
+
+    let allQuestions = [];
+    let activeQuiz = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let currentUserName = '';
+    let currentUserId = '';
+    let currentUserTeam = '';
+    let lastScreenBeforeLb = null;
+    let isHandlingPopstate = false;
+    let quizFinished = false;
+
+    let cachedLeaderboardData = null;
+    let currentLbTab = 'individuals'; // 'individuals' | 'teams'
+    let currentTeamFilter = 'ALL';
+
+    const headerCompanyLogo = document.getElementById('headerCompanyLogo');
+    const headerTeamLogo = document.getElementById('headerTeamLogo');
+    const headerTitle = document.getElementById('headerTitle');
+
+    function updateHeaderBrand(screen) {
+      const showTeamInHeader = (screen === screenQuiz || screen === screenResult);
+      const meta = showTeamInHeader ? findTeamMeta(currentUserTeam) : null;
+
+      if (meta) {
+        headerCompanyLogo.style.display = 'none';
+        headerTeamLogo.style.cssText = `display:inline-flex;${teamStyleVars(meta)}`;
+        headerTeamLogo.innerHTML = meta.svg;
+        const displayName = (currentUserName || userNameInput.value || '').trim();
+        headerTitle.textContent = displayName ? `${displayName} · ${meta.value}` : meta.value;
+        headerTitle.style.color = meta.color;
+      } else {
+        headerTeamLogo.style.display = 'none';
+        headerTeamLogo.innerHTML = '';
+        headerCompanyLogo.style.display = '';
+        headerTitle.textContent = 'תחקיר עליית משימה';
+        headerTitle.style.color = '';
+      }
+    }
+
+    const screenStart = document.getElementById('screenStart');
+    const screenQuiz = document.getElementById('screenQuiz');
+    const screenResult = document.getElementById('screenResult');
+    const screenLeaderboard = document.getElementById('screenLeaderboard');
+
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const loadError = document.getElementById('loadError');
+    const loadErrorMsg = document.getElementById('loadErrorMsg');
+    const reloadSheetBtn = document.getElementById('reloadSheetBtn');
+
+    const userNameInput = document.getElementById('userNameInput');
+    const userIdInput = document.getElementById('userIdInput');
+    const userTeamInput = document.getElementById('userTeamInput');
+    const teamSelect = document.getElementById('teamSelect');
+    const teamSelectTrigger = document.getElementById('teamSelectTrigger');
+    const teamSelectValue = document.getElementById('teamSelectValue');
+    const teamSelectMenu = document.getElementById('teamSelectMenu');
+    const startBtn = document.getElementById('startBtn');
+    const openLbFromStartBtn = document.getElementById('openLbFromStartBtn');
+
+    const quizCounter = document.getElementById('quizCounter');
+    const quizUserBadge = document.getElementById('quizUserBadge');
+    const progressFill = document.getElementById('progressFill');
+    const questionText = document.getElementById('questionText');
+    const optionsList = document.getElementById('optionsList');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const scoreCircle = document.getElementById('scoreCircle');
+    const scorePercent = document.getElementById('scorePercent');
+    const resultHeadline = document.getElementById('resultHeadline');
+    const resultSubtext = document.getElementById('resultSubtext');
+    const resUserName = document.getElementById('resUserName');
+    const resUserTeam = document.getElementById('resUserTeam');
+    const resCorrectCount = document.getElementById('resCorrectCount');
+    const resAvgScore = document.getElementById('resAvgScore');
+    const resRank = document.getElementById('resRank');
+    const resDateTime = document.getElementById('resDateTime');
+    const toggleReviewBtn = document.getElementById('toggleReviewBtn');
+    const reviewList = document.getElementById('reviewList');
+    const openLbFromResultBtn = document.getElementById('openLbFromResultBtn');
+    const retryBtn = document.getElementById('retryBtn');
+
+    const lbContent = document.getElementById('lbContent');
+    const refreshLbBtn = document.getElementById('refreshLbBtn');
+    const backFromLbBtn = document.getElementById('backFromLbBtn');
+    const tabIndividualsBtn = document.getElementById('tabIndividualsBtn');
+    const tabTeamsBtn = document.getElementById('tabTeamsBtn');
+    const teamFilterSelect = document.getElementById('teamFilterSelect');
+
+    /* Custom dropdown logic */
+    function renderTeamDropdown() {
+      teamSelectMenu.innerHTML = TEAMS.map(t => {
+        const isSelected = currentUserTeam === t.value;
+        return `
+          <button
+            type="button"
+            class="custom-select-option${isSelected ? ' selected' : ''}"
+            data-team-value="${escapeHtml(t.value)}"
+            role="option"
+            aria-selected="${isSelected ? 'true' : 'false'}"
+          >
+            <span class="opt-left">
+              <span class="team-icon-box" style="${teamStyleVars(t)}">${t.svg}</span>
+              <span class="opt-text-group">
+                <span class="opt-title">${escapeHtml(t.value)}</span>
+                <span class="opt-sub">${escapeHtml(t.role)}</span>
+              </span>
+            </span>
+            ${isSelected ? '<span class="opt-check">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      teamSelectMenu.querySelectorAll('.custom-select-option').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectTeam(btn.getAttribute('data-team-value'));
+          closeTeamDropdown();
+        });
+      });
+
+      const meta = findTeamMeta(currentUserTeam);
+      if (meta) {
+        teamSelectValue.innerHTML = `
+          <span class="team-icon-box" style="${teamStyleVars(meta)}">${meta.svg}</span>
+          <span>${escapeHtml(meta.value)}</span>
+        `;
+      } else {
+        teamSelectValue.innerHTML = '<span class="custom-select-placeholder">בחר צוות מהרשימה...</span>';
+      }
+    }
+
+    function openTeamDropdown() {
+      const rect = teamSelectTrigger.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom - 14;
+      const spaceAbove = rect.top - 14;
+      const estimatedHeight = window.innerWidth <= 440 ? 250 : 175;
+      const openUp = spaceBelow < estimatedHeight && spaceAbove > spaceBelow;
+
+      teamSelect.classList.toggle('open-up', openUp);
+      const maxH = Math.max(120, Math.min(250, openUp ? spaceAbove : spaceBelow));
+      teamSelectMenu.style.maxHeight = `${maxH}px`;
+
+      teamSelect.classList.add('open');
+      teamSelectTrigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeTeamDropdown() {
+      teamSelect.classList.remove('open');
+      teamSelectTrigger.setAttribute('aria-expanded', 'false');
+    }
+
+    teamSelectTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (teamSelect.classList.contains('open')) {
+        closeTeamDropdown();
+      } else {
+        openTeamDropdown();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!teamSelect.contains(e.target)) {
+        closeTeamDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTeamDropdown();
+    });
+
+    function selectTeam(teamValue) {
+      const meta = findTeamMeta(teamValue);
+      currentUserTeam = meta ? meta.value : '';
+      userTeamInput.value = currentUserTeam;
+      renderTeamDropdown();
+      updateStartButtonState();
+    }
+
+    /* Populate leaderboard team filter dropdown */
+    function initTeamFilterSelect(list) {
+      const counts = {};
+      TEAMS.forEach(t => { counts[t.value] = 0; });
+      (list || []).forEach(p => {
+        const m = findTeamMeta(p.team);
+        if (m) counts[m.value]++;
+      });
+
+      teamFilterSelect.innerHTML =
+        `<option value="ALL">כל הצוותים (${(list || []).length})</option>` +
+        TEAMS.map(t => `<option value="${escapeHtml(t.value)}">${escapeHtml(t.value)} (${counts[t.value]})</option>`).join('');
+      teamFilterSelect.value = currentTeamFilter;
+    }
+
+    teamFilterSelect.addEventListener('change', () => {
+      currentTeamFilter = teamFilterSelect.value || 'ALL';
+      if (cachedLeaderboardData) renderLeaderboardView(cachedLeaderboardData);
+    });
+
+    function showScreen(screen, pushHistory = true, extraState = {}) {
+      closeTeamDropdown();
+      [screenStart, screenQuiz, screenResult, screenLeaderboard].forEach(s => s.classList.remove('active'));
+      screen.classList.add('active');
+      document.body.classList.toggle('lb-mode', screen === screenLeaderboard);
+      updateHeaderBrand(screen);
+
+      if (screen !== screenQuiz) {
+        try { sessionStorage.setItem('quizCurrentScreen', screen.id); } catch (_) {}
+      }
+
+      if (pushHistory && !isHandlingPopstate) {
+        try {
+          history.pushState({ screen: screen.id, ...extraState }, '');
+        } catch (_) {}
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function parseSheetJson(json) {
+      if (!json || json.status === 'error' || !json.table || !json.table.rows) return null;
+      const parsed = [];
+      for (const row of json.table.rows) {
+        if (!row.c) continue;
+        const qText = (row.c[1] && row.c[1].v != null) ? String(row.c[1].v).trim() : '';
+        const correct = (row.c[2] && row.c[2].v != null) ? String(row.c[2].v).trim() : '';
+        const wrong1 = (row.c[3] && row.c[3].v != null) ? String(row.c[3].v).trim() : '';
+        const wrong2 = (row.c[4] && row.c[4].v != null) ? String(row.c[4].v).trim() : '';
+
+        if (!qText || !correct || qText === 'שאלה') continue;
+        const options = [correct];
+        if (wrong1) options.push(wrong1);
+        if (wrong2) options.push(wrong2);
+
+        parsed.push({ question: qText, correctAnswer: correct, options: options });
+      }
+      return parsed;
+    }
+
+    function applyLoadedQuestions(parsed) {
+      if (!parsed || parsed.length === 0) {
+        showLoadError('לא נמצאו שאלות תקינות בגיליון.');
+        return;
+      }
+      allQuestions = parsed;
+      statusDot.className = 'status-dot ready';
+      statusText.textContent = 'מאגר מחובר';
+      loadError.style.display = 'none';
+      updateStartButtonState();
+    }
+
+    async function loadQuestionsFromSheet() {
+      statusDot.className = 'status-dot';
+      statusText.textContent = 'מתחבר למאגר...';
+      loadError.style.display = 'none';
+
+      const baseUrl = `https://docs.google.com/spreadsheets/d/${QUESTIONS_SPREADSHEET_ID}/gviz/tq?sheet=${encodeURIComponent(QUESTIONS_SHEET_NAME)}&t=${Date.now()}`;
+
+      try {
+        const res = await fetch(`${baseUrl}&tqx=out:json`, { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?\s*$/);
+          if (match && match[1]) {
+            const parsed = parseSheetJson(JSON.parse(match[1]));
+            if (parsed && parsed.length > 0) {
+              applyLoadedQuestions(parsed);
+              return;
+            }
+          }
+        }
+      } catch (_) {}
+
+      const oldScript = document.getElementById('gvizScript');
+      if (oldScript) oldScript.remove();
+
+      const timeoutId = setTimeout(() => {
+        showLoadError('לא ניתן להתחבר לגיליון. ודא שהגיליון מוגדר לצפייה ושיש חיבור אינטרנט.');
+      }, 9000);
+
+      window.handleSheetResponse = function (json) {
+        clearTimeout(timeoutId);
+        const parsed = parseSheetJson(json);
+        if (!parsed) {
+          showLoadError('שגיאה בקריאת הנתונים מהגיליון.');
+          return;
+        }
+        applyLoadedQuestions(parsed);
+      };
+
+      const script = document.createElement('script');
+      script.id = 'gvizScript';
+      script.src = `${baseUrl}&tqx=responseHandler:handleSheetResponse`;
+      script.onerror = () => {
+        clearTimeout(timeoutId);
+        showLoadError('שגיאת רשת בטעינת הגיליון.');
+      };
+      document.body.appendChild(script);
+    }
+
+    function showLoadError(msg) {
+      statusDot.className = 'status-dot error';
+      statusText.textContent = 'שגיאת חיבור למאגר';
+      loadErrorMsg.textContent = msg;
+      loadError.style.display = 'block';
+      startBtn.disabled = true;
+    }
+
+    function updateStartButtonState() {
+      const hasName = userNameInput.value.trim().length > 0;
+      const hasValidId = /^\d{6,8}$/.test(userIdInput.value.trim());
+      const hasTeam = Boolean(findTeamMeta(userTeamInput.value));
+      startBtn.disabled = !(hasName && hasValidId && hasTeam && allQuestions.length > 0);
+    }
+
+    userNameInput.addEventListener('input', updateStartButtonState);
+    userIdInput.addEventListener('input', updateStartButtonState);
+    [userNameInput, userIdInput].forEach(inp => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !startBtn.disabled) startQuiz();
+      });
+    });
+
+    startBtn.addEventListener('click', startQuiz);
+    reloadSheetBtn.addEventListener('click', loadQuestionsFromSheet);
+
+    function startQuiz() {
+      currentUserName = userNameInput.value.trim();
+      currentUserId = userIdInput.value.trim();
+      const teamMeta = findTeamMeta(userTeamInput.value);
+      if (!currentUserName || !/^\d{6,8}$/.test(currentUserId) || !teamMeta || allQuestions.length === 0) return;
+
+      currentUserTeam = teamMeta.value;
+      quizFinished = false;
+      try {
+        sessionStorage.removeItem('quizLastResult');
+        sessionStorage.setItem('quizUserName', currentUserName);
+        sessionStorage.setItem('quizUserId', currentUserId);
+        sessionStorage.setItem('quizUserTeam', currentUserTeam);
+      } catch (_) {}
+
+      const count = Math.min(QUIZ_LENGTH, allQuestions.length);
+      activeQuiz = shuffleArray(allQuestions).slice(0, count).map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      userAnswers = new Array(activeQuiz.length).fill(null);
+      currentIndex = 0;
+
+      quizUserBadge.textContent = 'מבחן גזרה';
+      showScreen(screenQuiz, true, { qIndex: 0 });
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = activeQuiz.length;
+      const item = activeQuiz[currentIndex];
+
+      quizCounter.textContent = `שאלה ${currentIndex + 1} מתוך ${total}`;
+      progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+      questionText.textContent = item.question;
+
+      optionsList.innerHTML = '';
+      item.shuffledOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (userAnswers[currentIndex] === opt ? ' selected' : '');
+        btn.innerHTML = `<span class="option-marker"></span><span>${escapeHtml(opt)}</span>`;
+        btn.addEventListener('click', () => {
+          userAnswers[currentIndex] = opt;
+          renderQuestion();
+        });
+        optionsList.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      const isLast = currentIndex === total - 1;
+      nextBtn.textContent = isLast ? 'סיום' : 'הבא';
+      nextBtn.disabled = userAnswers[currentIndex] === null;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        if (history.state && history.state.screen === 'screenQuiz' && history.state.qIndex === currentIndex) {
+          history.back();
+        } else {
+          currentIndex--;
+          renderQuestion();
+        }
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < activeQuiz.length - 1) {
+        currentIndex++;
+        if (!isHandlingPopstate) {
+          try {
+            history.pushState({ screen: 'screenQuiz', qIndex: currentIndex }, '');
+          } catch (_) {}
+        }
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    async function fetchAccurateIsraelDateTime() {
+      const formatParts = (d) => new Intl.DateTimeFormat('he-IL', {
+        timeZone: 'Asia/Jerusalem',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      }).format(d);
+
+      try {
+        const res = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=Asia/Jerusalem', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const day = String(data.day).padStart(2, '0');
+          const month = String(data.month).padStart(2, '0');
+          const time = `${String(data.hour).padStart(2, '0')}:${String(data.minute).padStart(2, '0')}:${String(data.seconds).padStart(2, '0')}`;
+          return `${day}.${month}.${data.year} | ${time}`;
+        }
+      } catch (_) {}
+
+      try {
+        const res2 = await fetch('https://worldtimeapi.org/api/timezone/Asia/Jerusalem', { cache: 'no-store' });
+        if (res2.ok) {
+          const data2 = await res2.json();
+          return formatParts(new Date(data2.datetime)).replace(', ', ' | ');
+        }
+      } catch (_) {}
+
+      return formatParts(new Date()).replace(', ', ' | ');
+    }
+
+    async function submitScoreToSheet(payload) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) return await res.json();
+      } catch (_) {}
+      return null;
+    }
+
+    function populateResultData(resultData) {
+      scorePercent.textContent = resultData.score;
+      scoreCircle.className = 'score-circle ' + (resultData.score >= 80 ? 'pass' : 'fail');
+      resultHeadline.textContent = resultData.score >= 80 ? 'עבר בהצלחה!' : 'נדרש שיפור';
+      resultSubtext.textContent = `תחקיר עליית משימה (${resultData.total} שאלות)`;
+
+      resUserName.textContent = resultData.userName;
+      resUserTeam.innerHTML = renderTeamTagHtml(resultData.team || currentUserTeam);
+      resCorrectCount.textContent = `${resultData.correctCount} מתוך ${resultData.total}`;
+      resAvgScore.textContent = resultData.avgScoreText;
+      resRank.textContent = resultData.rankText;
+      resDateTime.textContent = resultData.dateTimeStr;
+
+      buildReviewList();
+      reviewList.classList.remove('open');
+      toggleReviewBtn.textContent = 'פירוט תשובות';
+    }
+
+    async function finishQuiz() {
+      nextBtn.disabled = true;
+      nextBtn.textContent = 'טוען...';
+
+      const dateTimeStr = await fetchAccurateIsraelDateTime();
+
+      let correctCount = 0;
+      activeQuiz.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctAnswer) correctCount++;
+      });
+
+      const total = activeQuiz.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      const savedData = await submitScoreToSheet({
+        personalId: currentUserId,
+        name: currentUserName,
+        team: currentUserTeam,
+        score: score,
+        correctCount: correctCount,
+        totalQuestions: total,
+        dateTimeStr: dateTimeStr
+      });
+
+      const resultData = {
+        score: score,
+        correctCount: correctCount,
+        total: total,
+        userName: currentUserName,
+        team: currentUserTeam,
+        avgScoreText: savedData && savedData.ok ? `${savedData.avgScore}` : '—',
+        rankText: savedData && savedData.ok ? `מקום ${savedData.rank}` : '—',
+        dateTimeStr: dateTimeStr,
+        activeQuiz: activeQuiz,
+        userAnswers: userAnswers
+      };
+
+      try {
+        sessionStorage.setItem('quizLastResult', JSON.stringify(resultData));
+      } catch (_) {}
+
+      quizFinished = true;
+      populateResultData(resultData);
+      showScreen(screenResult, true);
+    }
+
+    function buildReviewList() {
+      reviewList.innerHTML = '';
+      activeQuiz.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.correctAnswer;
+        const card = document.createElement('div');
+        card.className = 'review-card' + (isCorrect ? '' : ' wrong');
+        card.innerHTML = `
+          <div class="review-q">${idx + 1}. ${escapeHtml(q.question)}</div>
+          <div class="review-a">
+            תשובתך: <span class="${isCorrect ? 'correct' : 'incorrect'}">${escapeHtml(userAns)}</span>
+            ${isCorrect ? '' : `<br>תשובה נכונה: <span class="correct">${escapeHtml(q.correctAnswer)}</span>`}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    toggleReviewBtn.addEventListener('click', () => {
+      const isCurrentlyOpen = reviewList.classList.contains('open');
+      if (!isCurrentlyOpen) {
+        reviewList.classList.add('open');
+        toggleReviewBtn.textContent = 'הסתר פירוט';
+        if (!isHandlingPopstate) {
+          try {
+            history.pushState({ screen: 'screenResult', reviewOpen: true }, '');
+          } catch (_) {}
+        }
+      } else {
+        if (history.state && history.state.screen === 'screenResult' && history.state.reviewOpen) {
+          history.back();
+        } else {
+          reviewList.classList.remove('open');
+          toggleReviewBtn.textContent = 'פירוט תשובות';
+        }
+      }
+    });
+
+    retryBtn.addEventListener('click', () => {
+      try { sessionStorage.removeItem('quizLastResult'); } catch (_) {}
+      quizFinished = false;
+      loadQuestionsFromSheet();
+      try { history.replaceState({ screen: 'screenStart' }, ''); } catch (_) {}
+      showScreen(screenStart, false);
+    });
+
+    function openLeaderboard(fromScreen, pushHistory = true) {
+      lastScreenBeforeLb = fromScreen;
+      try {
+        if (fromScreen && fromScreen.id) {
+          sessionStorage.setItem('quizLbReturnTo', fromScreen.id);
+        }
+      } catch (_) {}
+      showScreen(screenLeaderboard, pushHistory, { returnTo: fromScreen ? fromScreen.id : 'screenStart' });
+      loadLeaderboard();
+    }
+
+    function setLeaderboardTab(tab) {
+      currentLbTab = tab;
+      tabIndividualsBtn.classList.toggle('active', tab === 'individuals');
+      tabIndividualsBtn.setAttribute('aria-selected', tab === 'individuals' ? 'true' : 'false');
+      tabTeamsBtn.classList.toggle('active', tab === 'teams');
+      tabTeamsBtn.setAttribute('aria-selected', tab === 'teams' ? 'true' : 'false');
+      teamFilterSelect.style.display = tab === 'individuals' ? '' : 'none';
+      if (cachedLeaderboardData) {
+        renderLeaderboardView(cachedLeaderboardData);
+      }
+    }
+
+    tabIndividualsBtn.addEventListener('click', () => setLeaderboardTab('individuals'));
+    tabTeamsBtn.addEventListener('click', () => setLeaderboardTab('teams'));
+
+    openLbFromStartBtn.addEventListener('click', () => openLeaderboard(screenStart, true));
+    openLbFromResultBtn.addEventListener('click', () => openLeaderboard(screenResult, true));
+    refreshLbBtn.addEventListener('click', loadLeaderboard);
+    backFromLbBtn.addEventListener('click', () => {
+      if (history.state && history.state.screen === 'screenLeaderboard') {
+        history.back();
+      } else {
+        showScreen(lastScreenBeforeLb || screenStart, false);
+      }
+    });
+
+    window.addEventListener('popstate', (event) => {
+      isHandlingPopstate = true;
+      try {
+        const state = event.state || { screen: 'screenStart' };
+
+        if (state.screen === 'screenLeaderboard') {
+          lastScreenBeforeLb = (state.returnTo === 'screenResult') ? screenResult : screenStart;
+          showScreen(screenLeaderboard, false);
+          loadLeaderboard();
+        } else if (state.screen === 'screenResult') {
+          showScreen(screenResult, false);
+          const shouldOpenReview = Boolean(state.reviewOpen);
+          reviewList.classList.toggle('open', shouldOpenReview);
+          toggleReviewBtn.textContent = shouldOpenReview ? 'הסתר פירוט' : 'פירוט תשובות';
+        } else if (state.screen === 'screenQuiz') {
+          if (!quizFinished && activeQuiz.length > 0 && typeof state.qIndex === 'number' && state.qIndex >= 0 && state.qIndex < activeQuiz.length) {
+            currentIndex = state.qIndex;
+            showScreen(screenQuiz, false);
+            renderQuestion();
+          } else {
+            try { sessionStorage.removeItem('quizLastResult'); } catch (_) {}
+            try { history.replaceState({ screen: 'screenStart' }, ''); } catch (_) {}
+            showScreen(screenStart, false);
+          }
+        } else {
+          showScreen(screenStart, false);
+        }
+      } finally {
+        isHandlingPopstate = false;
+      }
+    });
+
+    function computeTeamStats(list) {
+      const statsMap = {};
+      TEAMS.forEach(t => {
+        statsMap[t.value] = {
+          meta: t,
+          team: t.value,
+          members: 0,
+          attempts: 0,
+          sumAvg: 0,
+          sumLast: 0,
+          bestScore: 0,
+          avgScore: null,
+          lastAvg: null,
+          rank: null
+        };
+      });
+
+      list.forEach(item => {
+        const meta = findTeamMeta(item.team);
+        if (!meta) return;
+        const bucket = statsMap[meta.value];
+        const avg = Number(item.avgScore) || 0;
+        const best = Number(item.bestScore) || 0;
+        const last = Number(item.lastScore) || 0;
+        const att = Number(item.attempts) || 0;
+
+        bucket.members += 1;
+        bucket.attempts += att;
+        bucket.sumAvg += avg;
+        bucket.sumLast += last;
+        if (best > bucket.bestScore) bucket.bestScore = best;
+      });
+
+      const arr = Object.values(statsMap).map(b => {
+        if (b.members > 0) {
+          b.avgScore = Math.round((b.sumAvg / b.members) * 10) / 10;
+          b.lastAvg = Math.round((b.sumLast / b.members) * 10) / 10;
+        }
+        return b;
+      });
+
+      arr.sort((a, b) => {
+        if (a.members === 0 && b.members === 0) return Number(a.meta.num) - Number(b.meta.num);
+        if (a.members === 0) return 1;
+        if (b.members === 0) return -1;
+        if (b.avgScore !== a.avgScore) return b.avgScore - a.avgScore;
+        if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
+        return b.attempts - a.attempts;
+      });
+
+      let r = 1;
+      arr.forEach(item => {
+        if (item.members > 0) item.rank = r++;
+      });
+
+      return arr;
+    }
+
+    function renderLeaderboardView(list) {
+      teamFilterSelect.style.display = currentLbTab === 'individuals' ? '' : 'none';
+
+      if (currentLbTab === 'teams') {
+        const teamStats = computeTeamStats(list);
+        const leader = teamStats.find(t => t.members > 0);
+        const assignedMembers = teamStats.reduce((s, t) => s + t.members, 0);
+        const companyAvg = assignedMembers > 0
+          ? Math.round((teamStats.reduce((s, t) => s + t.sumAvg, 0) / assignedMembers) * 10) / 10
+          : '—';
+
+        const kpiHtml = `
+          <div class="kpi-strip">
+            <div class="kpi-card leader">
+              <div class="kpi-label">👑 הצוות המוביל</div>
+              <div class="kpi-value">
+                ${leader ? `<span class="team-icon-box" style="${teamStyleVars(leader.meta)}">${leader.meta.svg}</span><span>${escapeHtml(leader.meta.shortName)} (${leader.avgScore})</span>` : '<span style="color:var(--muted);font-size:0.95rem;">טרם נבחנו</span>'}
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ממוצע פלוגתי</div>
+              <div class="kpi-value">${companyAvg}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">נבחנים משויכים</div>
+              <div class="kpi-value">${assignedMembers}</div>
+            </div>
+          </div>
+        `;
+
+        const cardsHtml = `
+          <div class="teams-rank-list">
+            ${teamStats.map(t => {
+              const hasData = t.members > 0;
+              const isLeader = hasData && t.rank === 1;
+              const medal = t.rank === 1 ? '🥇' : t.rank === 2 ? '🥈' : t.rank === 3 ? '🥉' : (t.rank || '—');
+              const barPct = hasData ? Math.min(100, Math.max(0, t.avgScore)) : 0;
+              return `
+                <div class="team-rank-card${isLeader ? ' is-leader' : ''}" style="${teamStyleVars(t.meta)}">
+                  <div class="team-rank-top">
+                    <div class="team-rank-identity">
+                      <span class="rank-num">${medal}</span>
+                      <span class="team-icon-box lg" style="${teamStyleVars(t.meta)}">${t.meta.svg}</span>
+                      <div>
+                        <div class="team-rank-title">
+                          <span>${escapeHtml(t.meta.value)}</span>
+                          ${isLeader ? '<span class="title-badge title-badge-1">מוביל</span>' : ''}
+                        </div>
+                        <div class="team-rank-sub">${escapeHtml(t.meta.role)}</div>
+                      </div>
+                    </div>
+                    <div class="team-rank-score">
+                      <div class="team-rank-avg" style="${hasData ? '' : 'color:#a8a29e;font-size:1rem;'}">${hasData ? t.avgScore : '—'}</div>
+                      <div class="team-rank-avg-lbl">${hasData ? 'ממוצע' : 'ממתין'}</div>
+                    </div>
+                  </div>
+                  <div class="team-bar-track">
+                    <div class="team-bar-fill" style="width:${barPct}%;background:${isLeader ? '#eab308' : t.meta.color};"></div>
+                  </div>
+                  <div class="team-rank-metrics">
+                    <span>נבחנים: <strong>${t.members}</strong></span>
+                    <span>מבחנים: <strong>${t.attempts}</strong></span>
+                    <span>שיא: <strong>${hasData ? t.bestScore : '—'}</strong></span>
+                    <span>אחרון ממוצע: <strong>${hasData ? t.lastAvg : '—'}</strong></span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        lbContent.innerHTML = kpiHtml + cardsHtml;
+        return;
+      }
+
+      // Individuals Tab
+      const filteredList = currentTeamFilter === 'ALL'
+        ? list
+        : list.filter(item => {
+            const m = findTeamMeta(item.team);
+            return m && m.value === currentTeamFilter;
+          });
+
+      if (filteredList.length === 0) {
+        lbContent.innerHTML = '<div class="lb-empty">עדיין אין נבחנים מהצוות שנבחר.</div>';
+        return;
+      }
+
+      const top3 = filteredList.slice(0, 3);
+      const rest = filteredList.slice(3);
+      const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+      const titles = {
+        1: '<div class="title-badge title-badge-1">הידען</div>',
+        2: '<div class="title-badge title-badge-2">משנה ידען</div>'
+      };
+
+      const podiumHtml = `
+        <div class="podium-grid">
+          ${top3.map((item, idx) => {
+            const displayRank = currentTeamFilter === 'ALL' ? item.rank : (idx + 1);
+            return `
+              <div class="podium-card p-${displayRank}">
+                <div class="podium-medal">${medals[displayRank] || displayRank}</div>
+                ${currentTeamFilter === 'ALL' ? (titles[displayRank] || '') : ''}
+                <div class="podium-name">${escapeHtml(item.name)}</div>
+                <div>${renderTeamTagHtml(item.team)}</div>
+                <div class="podium-avg">${item.avgScore}</div>
+                <div class="podium-avg-lbl">ממוצע</div>
+                <div class="podium-meta">
+                  <span>שיא: <strong>${item.bestScore}</strong></span>
+                  <span>אחרון: <strong>${item.lastScore}</strong></span>
+                  <span>(${item.attempts})</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const restHtml = rest.length > 0 ? `
+        <div class="lb-table-wrap">
+          <div class="lb-list-row head">
+            <div>#</div>
+            <div>שם</div>
+            <div>צוות</div>
+            <div style="text-align:center;">שיא · אחרון · ניסיונות</div>
+            <div style="text-align:left;">ממוצע</div>
+          </div>
+          ${rest.map((item, idx) => {
+            const displayRank = currentTeamFilter === 'ALL' ? item.rank : (idx + 4);
+            return `
+              <div class="lb-list-row">
+                <div class="col-rank"><span class="rank-num">${displayRank}</span></div>
+                <div class="col-name lb-player-name">${escapeHtml(item.name)}</div>
+                <div class="col-team">${renderTeamTagHtml(item.team)}</div>
+                <div class="col-stats lb-mini-stats"><strong>${item.bestScore}</strong> · ${item.lastScore} · (${item.attempts})</div>
+                <div class="col-team-stats">
+                  ${renderTeamTagHtml(item.team)}
+                  <span class="lb-mini-stats">שיא <strong>${item.bestScore}</strong> · אחרון ${item.lastScore} (${item.attempts})</span>
+                </div>
+                <div class="col-score lb-score-badge">${item.avgScore}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      lbContent.innerHTML = podiumHtml + restHtml;
+    }
+
+    async function loadLeaderboard() {
+      lbContent.innerHTML = '<div class="lb-empty">טוען נתונים...</div>';
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Network');
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.leaderboard) || data.leaderboard.length === 0) {
+          cachedLeaderboardData = [];
+          initTeamFilterSelect([]);
+          lbContent.innerHTML = '<div class="lb-empty">עדיין אין תוצאות בטבלת הדירוג.</div>';
+          return;
+        }
+        cachedLeaderboardData = data.leaderboard;
+        initTeamFilterSelect(cachedLeaderboardData);
+        renderLeaderboardView(cachedLeaderboardData);
+      } catch (_) {
+        lbContent.innerHTML = '<div class="lb-empty">לא ניתן לטעון כרגע את טבלת הדירוג.</div>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // אתחול בורר הצוותים ושחזור פרטים ברענון
+    renderTeamDropdown();
+    initTeamFilterSelect([]);
+
+    try {
+      history.replaceState({ screen: 'screenStart' }, '');
+
+      const savedName = sessionStorage.getItem('quizUserName');
+      const savedId = sessionStorage.getItem('quizUserId');
+      const savedTeam = sessionStorage.getItem('quizUserTeam');
+      if (savedName) userNameInput.value = savedName;
+      if (savedId) userIdInput.value = savedId;
+      if (savedTeam) selectTeam(savedTeam);
+
+      const savedResultRaw = sessionStorage.getItem('quizLastResult');
+      let hasSavedResult = false;
+      if (savedResultRaw) {
+        const savedResult = JSON.parse(savedResultRaw);
+        if (savedResult && Array.isArray(savedResult.activeQuiz) && Array.isArray(savedResult.userAnswers)) {
+          activeQuiz = savedResult.activeQuiz;
+          userAnswers = savedResult.userAnswers;
+          currentUserName = savedResult.userName || savedName || '';
+          currentUserTeam = savedResult.team || savedTeam || '';
+          populateResultData(savedResult);
+          hasSavedResult = true;
+          quizFinished = true;
+        }
+      }
+
+      const savedScreen = sessionStorage.getItem('quizCurrentScreen');
+      if (savedScreen === 'screenLeaderboard') {
+        const returnId = sessionStorage.getItem('quizLbReturnTo');
+        const returnScreen = (returnId === 'screenResult' && hasSavedResult) ? screenResult : screenStart;
+        if (returnScreen === screenResult) {
+          history.pushState({ screen: 'screenResult' }, '');
+        }
+        history.pushState({ screen: 'screenLeaderboard', returnTo: returnScreen.id }, '');
+        openLeaderboard(returnScreen, false);
+      } else if (hasSavedResult && savedScreen === 'screenResult') {
+        history.pushState({ screen: 'screenResult' }, '');
+        showScreen(screenResult, false);
+      }
+    } catch (_) {}
+
+    loadQuestionsFromSheet();
+  </script>
+</body>
+</html>
